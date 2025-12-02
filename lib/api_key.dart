@@ -1,0 +1,1 @@
+const String geminiApiKey = "AIzaSyA4QdVT1z22MevEel1BAXn4Y2P6qadZRb8";
