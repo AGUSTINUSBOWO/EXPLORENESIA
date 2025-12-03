@@ -1,9 +1,6 @@
-// lib/screens/plan_detail_screen.dart (FIXED: URL Google Maps)
-
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart'; 
-import 'package:url_launcher/url_launcher.dart'; // Sudah benar
-
+import 'package:url_launcher/url_launcher.dart'; 
 import '../database/database_helper.dart';
 import '../models/activity_model.dart';
 import '../models/travel_plan_model.dart';
@@ -49,13 +46,11 @@ class _PlanDetailScreenState extends State<PlanDetailScreen> {
     return grouped;
   }
   
-  // --- ▼▼▼ PERBAIKAN DI FUNGSI INI ▼▼▼ ---
   Future<void> _launchGoogleMaps(String destination) async {
     final String query = Uri.encodeComponent(destination);
     
-    // --- BARIS INI YANG DIPERBAIKI ---
     final String googleMapsUrl = "https://www.google.com/maps/search/?api=1&query=$query";
-    // --- AKHIR PERBAIKAN ---
+
 
     final Uri uri = Uri.parse(googleMapsUrl);
 
@@ -73,7 +68,7 @@ class _PlanDetailScreenState extends State<PlanDetailScreen> {
       }
     }
   }
-  // --- ▲▲▲ AKHIR PERBAIKAN ▲▲▲ ---
+
 
   @override
   Widget build(BuildContext context) {

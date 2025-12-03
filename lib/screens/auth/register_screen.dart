@@ -1,5 +1,3 @@
-// lib/screens/auth/register_screen.dart (BCRYPT Version)
-
 import 'package:bcrypt/bcrypt.dart';
 import 'package:flutter/material.dart';
 import '../../database/database_helper.dart';

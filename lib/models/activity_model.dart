@@ -1,5 +1,3 @@
-// lib/models/activity_model.dart
-
 class Activity {
   int? id;
   final int planId; 

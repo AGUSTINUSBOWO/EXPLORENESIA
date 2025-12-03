@@ -5,10 +5,8 @@ import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'dart:async'; 
-
 import '../services/currency_service.dart';
 import '../widgets/currency_picker_modal.dart';
-
 import '../database/database_helper.dart';
 import '../models/activity_model.dart';
 import '../models/travel_plan_model.dart';
@@ -18,17 +16,17 @@ class AddPlanScreen extends StatefulWidget {
   final TravelPlan? plan;
   final String? prefilledDestination;
   
-  // --- ▼▼▼ TAMBAHAN UNTUK AI ▼▼▼ ---
+  
   final String? prefilledTitle;
   final String? prefilledNotes;
-  // --- ▲▲▲ AKHIR TAMBAHAN ▲▲▲ ---
+  
 
   const AddPlanScreen({
     Key? key,
     this.plan,
     this.prefilledDestination,
-    this.prefilledTitle, // <-- Tambah di konstruktor
-    this.prefilledNotes, // <-- Tambah di konstruktor
+    this.prefilledTitle, 
+    this.prefilledNotes, 
   }) : super(key: key);
 
   @override
@@ -36,7 +34,6 @@ class AddPlanScreen extends StatefulWidget {
 }
 
 class _AddPlanScreenState extends State<AddPlanScreen> {
-  // (Semua controller dan state lainnya tetap sama)
   final _formKey = GlobalKey<FormState>();
   final _titleController = TextEditingController();
   final _destinationController = TextEditingController();
@@ -76,13 +73,12 @@ class _AddPlanScreenState extends State<AddPlanScreen> {
     _timeController.dispose();
     super.dispose();
   }
-  
-  // --- ▼▼▼ FUNGSI INI DIMODIFIKASI ▼▼▼ ---
+
   Future<void> _loadInitialData() async {
     final prefs = await SharedPreferences.getInstance();
     _userId = prefs.getInt('userId');
 
-    // Jika mode EDIT
+
     if (widget.plan != null) {
       _titleController.text = widget.plan!.title;
       _destinationController.text = widget.plan!.destination;
@@ -103,31 +99,18 @@ class _AddPlanScreenState extends State<AddPlanScreen> {
       final activities = await dbHelper.getActivitiesForPlan(widget.plan!.id!);
       if (mounted) setState(() { _activities = activities; });
     }
-    // Jika mode BUAT BARU DARI PETA
     else if (widget.prefilledDestination != null) {
       _destinationController.text = widget.prefilledDestination!;
     }
     
-    // --- TAMBAHAN UNTUK AI ---
-    // Jika mode BUAT BARU DARI AI
     if (widget.prefilledTitle != null) {
       _titleController.text = widget.prefilledTitle!;
     }
     if (widget.prefilledNotes != null) {
       _notesController.text = widget.prefilledNotes!;
     }
-    // --- AKHIR TAMBAHAN AI ---
   }
-  // --- ▲▲▲ AKHIR MODIFIKASI ▲▲▲ ---
 
-  // (Sisa file: _savePlanAndActivities, _deletePlan, _addActivity, 
-  //  _loadCurrencies, _onAmountChanged, _performConversion, 
-  //  _showCurrencyPicker, _swapCurrencies, build, _buildBudgetingSection, 
-  //  _buildCurrencySelectorBox, _inputDecoration, _buildSectionHeader
-  //  TETAP SAMA SEPERTI JAWABAN SAYA SEBELUMNYA. 
-  //  Cukup tambahkan `prefilledTitle` dan `prefilledNotes` di atas.)
-  
-  // (Saya sertakan kode lengkapnya di bawah agar aman)
   
   void _savePlanAndActivities() async {
     if (_formKey.currentState!.validate() && _userId != null) {
@@ -149,9 +132,9 @@ class _AddPlanScreenState extends State<AddPlanScreen> {
       
       int planId;
       if (widget.plan == null) {
-        planId = await dbHelper.insertPlan(planData); // CREATE
+        planId = await dbHelper.insertPlan(planData); 
       } else {
-        await dbHelper.updatePlan(planData); // UPDATE
+        await dbHelper.updatePlan(planData); 
         planId = widget.plan!.id!;
       }
       

@@ -1,5 +1,3 @@
-
-
 class TravelPlan {
   int? id;
   int userId;

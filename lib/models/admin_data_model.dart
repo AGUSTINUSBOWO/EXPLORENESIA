@@ -1,4 +1,3 @@
-
 class PlanWithUser {
   final String planTitle;
   final String planDestination;

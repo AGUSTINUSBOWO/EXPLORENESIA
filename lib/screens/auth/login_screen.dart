@@ -1,14 +1,8 @@
-// lib/screens/auth/login_screen.dart (BCRYPT Version)
-
 import 'package:bcrypt/bcrypt.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-
-// --- ▼▼▼ IMPORT YANG DIPERLUKAN ▼▼▼ ---
 import '../../models/travel_plan_model.dart';
 import '../../utils/notification_helper.dart'; 
-// --- ▲▲▲ AKHIR IMPORT ▲▲▲ ---
-
 import '../../database/database_helper.dart';
 import '../main_screen.dart';
 import 'register_screen.dart';
@@ -34,7 +28,6 @@ class _LoginScreenState extends State<LoginScreen> {
       String username = _usernameController.text;
       String password = _passwordController.text;
 
-      // --- Logika Login Admin ---
       if (username.toLowerCase() == 'admin' && password == 'admin') {
         final prefs = await SharedPreferences.getInstance();
         await prefs.setBool('isAdmin', true);
@@ -50,7 +43,6 @@ class _LoginScreenState extends State<LoginScreen> {
         return;
       }
 
-      // --- Logika Login Pengguna Biasa (BCRYPT) ---
       var user = await dbHelper.getUserByUsername(username);
 
       if (!mounted) return;
@@ -82,7 +74,6 @@ class _LoginScreenState extends State<LoginScreen> {
     }
   }
 
-  // --- FUNGSI NOTIFIKASI (TIDAK DIUBAH) ---
   Future<void> _checkAndShowUpcomingPlanNotification(int userId) async {
     try {
       List<TravelPlan> plans = await dbHelper.getPlans(userId);

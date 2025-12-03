@@ -94,7 +94,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
                   SizedBox(width: 16),
                   Expanded(
                     child: Text(
-                      'Saran dan Kesan untuk Mata Kuliah Pemrograman Aplikasi Mobile',
+                      'Saran dan Kesan untuk Praktikum Pemrograman Aplikasi Mobile',
                       style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
                     ),
                   ),
@@ -106,7 +106,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
               controller: _suggestionController,
               decoration: _inputDecoration(
                 label: 'Saran',
-                hint: 'Apa Saran Anda Untuk Mata Kuliah Pemrograman Aplikasi Mobile?',
+                hint: 'Apa Saran Anda Untuk Praktikum Pemrograman Aplikasi Mobile?',
                 icon: Icons.edit_note,
                 primaryColor: primaryColor
               ),
@@ -121,7 +121,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
               controller: _impressionController,
               decoration: _inputDecoration(
                 label: 'Kesan',
-                hint: 'Bagaimana Kesan Anda Untuk Mata Kuliah Pemrograman Aplikasi Mobile?',
+                hint: 'Bagaimana Kesan Anda Untuk Praktikum Pemrograman Aplikasi Mobile?',
                 icon: Icons.sentiment_satisfied_outlined,
                 primaryColor: primaryColor
               ),

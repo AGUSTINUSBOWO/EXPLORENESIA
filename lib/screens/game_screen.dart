@@ -23,7 +23,6 @@ class _GameScreenState extends State<GameScreen> {
   bool isPlaying = false; 
   bool isGameOver = false; 
 
-
   Timer? gameLoopTimer;
   Timer? obstacleSpawnTimer;
 
@@ -32,7 +31,6 @@ class _GameScreenState extends State<GameScreen> {
   @override
   void initState() {
     super.initState();
-    // Kunci orientasi
     SystemChrome.setPreferredOrientations([
       DeviceOrientation.portraitUp,
       DeviceOrientation.portraitDown,
@@ -46,7 +44,6 @@ class _GameScreenState extends State<GameScreen> {
     _sensorSubscription?.cancel();
     gameLoopTimer?.cancel();
     obstacleSpawnTimer?.cancel();
-    // Kembalikan orientasi
     SystemChrome.setPreferredOrientations([
       DeviceOrientation.portraitUp,
       DeviceOrientation.portraitDown,
@@ -79,7 +76,7 @@ class _GameScreenState extends State<GameScreen> {
       obstacles.clear();
       score = 0;
       isGameOver = false;
-      isPlaying = true;
+      isPlaying = true; 
     });
 
     gameLoopTimer = Timer.periodic(const Duration(milliseconds: 30), (timer) {
@@ -90,6 +87,16 @@ class _GameScreenState extends State<GameScreen> {
     obstacleSpawnTimer = Timer.periodic(const Duration(milliseconds: 1500), (timer) {
       if (isGameOver) { timer.cancel(); return; }
       _spawnObstacle();
+    });
+  }
+
+  void _resetToMenu() {
+    setState(() {
+      playerX = 0;
+      obstacles.clear();
+      score = 0;
+      isGameOver = false;
+      isPlaying = false; 
     });
   }
 
@@ -140,12 +147,12 @@ class _GameScreenState extends State<GameScreen> {
   }
 
   void _gameOver() {
-    setState(() { 
-      isGameOver = true; 
-      isPlaying = false; 
-    });
     gameLoopTimer?.cancel();
     obstacleSpawnTimer?.cancel();
+
+    setState(() { 
+      isGameOver = true; 
+    });
 
     showDialog(
       context: context,
@@ -158,19 +165,16 @@ class _GameScreenState extends State<GameScreen> {
             TextButton(
               child: const Text("Main Lagi"),
               onPressed: () {
-                Navigator.of(context).pop();
-                _startGame();
+                Navigator.of(context).pop(); 
+                _startGame(); 
               },
             ),
+            
             TextButton(
               child: const Text("Keluar"),
               onPressed: () {
                 Navigator.of(context).pop(); 
-                setState(() {
-                  playerX = 0;
-                  obstacles.clear();
-                  score = 0;
-                });
+                _resetToMenu();
               },
             ),
           ],
@@ -189,22 +193,21 @@ class _GameScreenState extends State<GameScreen> {
       
       body: Stack(
         children: [
-          if (isPlaying || isGameOver)
-            ...obstacles.map((obstacle) {
-              return Align(
-                alignment: Alignment(obstacle.x, obstacle.y),
-                child: Container(
-                  width: screenSize.width * obstacle.width,
-                  height: screenSize.height * obstacle.height,
-                  decoration: BoxDecoration(
-                    color: Colors.red[800], 
-                    border: Border.all(color: Colors.black, width: 2),
-                    borderRadius: BorderRadius.circular(10),
-                  ),
+       
+          ...obstacles.map((obstacle) {
+            return Align(
+              alignment: Alignment(obstacle.x, obstacle.y),
+              child: Container(
+                width: screenSize.width * obstacle.width,
+                height: screenSize.height * obstacle.height,
+                decoration: BoxDecoration(
+                  color: Colors.red[800], 
+                  border: Border.all(color: Colors.black, width: 2),
+                  borderRadius: BorderRadius.circular(10),
                 ),
-              );
-            }).toList(),
-
+              ),
+            );
+          }).toList(),
 
           Align(
             alignment: Alignment(playerX, playerY),
@@ -223,8 +226,7 @@ class _GameScreenState extends State<GameScreen> {
             ),
           ),
 
-          // Skor (Hanya muncul jika sedang main)
-          if (isPlaying || isGameOver)
+          if (isPlaying)
             Positioned(
               top: 50,
               left: 0,
@@ -239,7 +241,6 @@ class _GameScreenState extends State<GameScreen> {
                 ),
               ),
             ),
-
 
           if (!isPlaying && !isGameOver)
             Container(
@@ -266,7 +267,7 @@ class _GameScreenState extends State<GameScreen> {
                     ),
                     const SizedBox(height: 40),
                     ElevatedButton.icon(
-                      onPressed: _startGame,
+                      onPressed: _startGame, 
                       icon: const Icon(Icons.play_arrow),
                       label: const Text("MULAI GAME"),
                       style: ElevatedButton.styleFrom(
